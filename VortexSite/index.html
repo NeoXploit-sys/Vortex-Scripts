@@ -1,0 +1,2402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vortex Scripts</title>
+    <style>
+        /* ===== RESET E ESTILOS GERAIS ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #000000, #330000, #8B0000);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Importar fonte Orbitron */
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+
+        /* ===== CONTAINER PRINCIPAL ===== */
+        .container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ===== CABEÇALHO ===== */
+        .header {
+            background-color: #0a0a0a;
+            border-bottom: 2px solid #FF0000;
+            height: 70px;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 0 20px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 30px;
+            height: 30px;
+        }
+
+        .logo-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(to bottom right, white, #FF6666, #FF0000);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .language-selector select {
+            width: 120px;
+            height: 30px;
+            background-color: #1a1a1a;
+            color: white;
+            border: 1px solid #FF0000;
+            border-radius: 4px;
+            padding: 0 10px;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* ===== CONTEÚDO PRINCIPAL ===== */
+        .main-content {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            flex: 1;
+            min-height: calc(100vh - 110px);
+        }
+
+        /* ===== MENU LATERAL ===== */
+        .sidebar {
+            background-color: #0a0a0a;
+            border-right: 2px solid #FF0000;
+            border-top: 2px solid #FF0000;
+            overflow-y: auto;
+        }
+
+        .sidebar-content {
+            padding: 10px;
+            height: 100%;
+        }
+
+        .menu-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            color: #FF0000;
+            font-weight: bold;
+            margin: 20px 10px 10px;
+        }
+
+        .menu-items {
+            margin: 10px;
+        }
+
+        .menu-btn {
+            width: 100%;
+            background: transparent;
+            color: white;
+            border: 1px solid #8B0000;
+            border-radius: 5px;
+            padding: 15px 20px;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            text-align: left;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-btn:hover {
+            transform: scale(1.05);
+            border-color: #FF3333;
+            color: #FFCCCC;
+            background: linear-gradient(135deg, #1a1a1a, #660000, #CC0000);
+        }
+
+        .menu-btn.active {
+            background: linear-gradient(135deg, #1a1a1a, #660000, #CC0000);
+            border-color: #FF3333;
+            color: #FFCCCC;
+        }
+
+        /* ===== ÁREA DE CONTEÚDO ===== */
+        .content-area {
+            background: transparent;
+            border-top: 2px solid #FF0000;
+            padding: 20px;
+            overflow-y: auto;
+            max-height: calc(100vh - 110px);
+        }
+
+        /* ===== RODAPÉ ===== */
+        .footer {
+            background-color: #0a0a0a;
+            border-top: 2px solid #FF0000;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .footer p {
+            color: #999999;
+            font-size: 12px;
+        }
+
+        /* ===== ESTILOS COMUNS DAS PÁGINAS ===== */
+        .page {
+            width: 100%;
+            display: none;
+        }
+
+        .page-header {
+            background-color: #0a0a0a;
+            border-bottom: 2px solid red;
+            padding: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .page-title {
+            color: red;
+            font-size: 24px;
+            font-weight: bold;
+            font-family: 'Orbitron', sans-serif;
+            text-align: center;
+            flex: 1;
+        }
+
+        .grid-title {
+            color: red;
+            font-size: 32px;
+            font-weight: bold;
+            font-family: 'Orbitron', sans-serif;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .back-button {
+            background-color: red;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 10px 20px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .back-button:hover {
+            background-color: #CC0000;
+            transform: scale(1.05);
+        }
+
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background-color: #1a1a1a;
+            border: 2px solid red;
+            border-radius: 10px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.2);
+            border-color: #FF3333;
+        }
+
+        .card-title {
+            color: red;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .card-description {
+            color: #AAAAAA;
+            font-size: 14px;
+            margin-bottom: 15px;
+            min-height: 40px;
+        }
+
+        .card-button {
+            background-color: red;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 20px;
+            font-weight: bold;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .card-button:hover {
+            background-color: #CC0000;
+            transform: scale(1.05);
+        }
+
+        .instructions-box {
+            background-color: #1a1a1a;
+            margin: 40px 0 0;
+            padding: 20px;
+            border: 2px solid red;
+            border-radius: 10px;
+            color: #CCCCCC;
+            font-size: 14px;
+        }
+
+        /* ===== ESTILOS DA PÁGINA 1 (HOME) ===== */
+        .page-home {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .welcome-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 32px;
+            font-weight: bold;
+            color: #FF0000;
+            margin-bottom: 20px;
+        }
+
+        .welcome-description {
+            font-size: 16px;
+            color: #CCCCCC;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0 40px;
+        }
+
+        .stat-box {
+            background-color: #1a1a1a;
+            border: 1px solid #FF0000;
+            border-radius: 5px;
+            padding: 15px 10px;
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .stat-title {
+            font-family: 'Orbitron', sans-serif;
+            color: #FF0000;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .download-btn {
+            background-color: #FF0000;
+            color: white;
+            border: 2px solid #990000;
+            border-radius: 4px;
+            padding: 15px 30px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+
+        .download-btn:hover {
+            background-color: #CC0000;
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+        }
+
+        .system-status {
+            background-color: #1a1a1a;
+            border: 1px solid #FF0000;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 40px 10px 10px;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .status-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 5px;
+            background-color: #00FF00;
+        }
+
+        .status-indicator.active {
+            background-color: #00FF00;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        /* ===== ESTILOS DA PÁGINA 2 (EXECUTORS) ===== */
+        .executor-card {
+            width: 320px;
+            min-height: 180px;
+        }
+
+        .executor-rating {
+            color: yellow;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        /* ===== ESTILOS DA PÁGINA 3 (APIs) ===== */
+        .api-card {
+            width: 350px;
+            min-height: 220px;
+        }
+
+        .api-status {
+            font-size: 12px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .api-status.online {
+            color: #00FF00;
+        }
+
+        .api-status.offline {
+            color: #FF3333;
+        }
+
+        .api-usage {
+            font-size: 12px;
+            margin-bottom: 10px;
+            color: #CCCCCC;
+        }
+
+        .api-usage.premium {
+            color: #FFCC00;
+        }
+
+        .api-usage.free {
+            color: #CCCCCC;
+        }
+
+        .api-rating {
+            color: yellow;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .api-info-box {
+            background-color: #1a1a1a;
+            margin: 20px 0;
+            padding: 25px;
+            border: 2px solid red;
+            border-radius: 10px;
+        }
+
+        .api-info-title {
+            color: red;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .api-instructions {
+            margin: 20px 0 0 20px;
+        }
+
+        .api-instruction-item {
+            color: #CCCCCC;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .api-urls {
+            font-family: 'Consolas', monospace;
+            font-size: 12px;
+        }
+
+        .api-url {
+            margin-bottom: 10px;
+        }
+
+        .api-url.working {
+            color: #00CCFF;
+        }
+
+        .api-url.not-working {
+            color: #FF6666;
+        }
+
+        /* ===== ESTILOS DA PÁGINA 4 (SCRIPTS) ===== */
+        .scripts-header {
+            background-color: #0a0a0a;
+            border-bottom: 2px solid red;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .script-hub-btn {
+            background-color: darkred;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 10px 20px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .script-hub-btn:hover {
+            background-color: #8B0000;
+            transform: scale(1.05);
+        }
+
+        .script-card {
+            width: 350px;
+            min-height: 220px;
+        }
+
+        .script-usage {
+            color: #FFCC00;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .script-compatible {
+            color: #00FF00;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .warning-box {
+            background-color: #330000;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        /* ===== ESTILOS DA PÁGINA 5 (INFORMATION) ===== */
+        .info-box {
+            background-color: #1a1a1a;
+            border-radius: 10px;
+            padding: 30px;
+            border: 2px solid red;
+            margin-bottom: 30px;
+        }
+
+        .info-title {
+            color: red;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .info-text {
+            color: white;
+            font-size: 15px;
+            line-height: 24px;
+            margin-bottom: 20px;
+        }
+
+        .value-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .value-dot {
+            width: 10px;
+            height: 10px;
+            background-color: red;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .social-box {
+            width: 100px;
+            height: 100px;
+            background-color: #0a0a0a;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0 15px;
+            border: 2px solid;
+            transition: all 0.3s ease;
+        }
+
+        .social-box:hover {
+            transform: scale(1.1);
+        }
+
+        .social-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .social-handle {
+            color: #CCCCCC;
+            font-size: 12px;
+        }
+
+        .social-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .social-button {
+            width: 180px;
+            height: 40px;
+            background-color: darkred;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 10px;
+        }
+
+        .social-button:hover {
+            background-color: #CC0000;
+            transform: scale(1.05);
+        }
+
+        /* ===== ESTILOS DA PÁGINA 6 (CREDITS) ===== */
+        .team-card {
+            width: 300px;
+            min-height: 250px;
+        }
+
+        .team-role {
+            color: #FF6666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .team-contribution {
+            color: #00FF00;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .collaborator-card {
+            width: 280px;
+            min-height: 200px;
+            border-color: #FF6666;
+        }
+
+        .collaborator-name {
+            color: #FF6666;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .collaborator-role {
+            color: #FF9999;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .action-btn {
+            width: 180px;
+            height: 40px;
+            background-color: darkred;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            background-color: #8B0000;
+            transform: scale(1.05);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 20px;
+        }
+
+        .timeline-dot {
+            width: 15px;
+            height: 15px;
+            background-color: red;
+            border-radius: 50%;
+            margin-right: 20px;
+            margin-top: 5px;
+        }
+
+        .timeline-year {
+            color: red;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .timeline-event {
+            color: white;
+            font-size: 14px;
+        }
+
+        /* ===== ESTILOS DA PÁGINA 7 (DOWNLOAD) ===== */
+        .download-main-card {
+            background-color: #1a1a1a;
+            border-radius: 15px;
+            padding: 40px;
+            border: 3px solid red;
+            margin-bottom: 40px;
+        }
+
+        .executor-logo {
+            width: 80px;
+            height: 80px;
+            background-color: red;
+            border-radius: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 48px;
+            margin-right: 20px;
+        }
+
+        .executor-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .executor-name {
+            color: red;
+            font-size: 36px;
+            font-weight: bold;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .executor-version {
+            color: #CCCCCC;
+            font-size: 16px;
+        }
+
+        .download-section {
+            background-color: #330000;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .download-label {
+            color: #FFCC00;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .main-download-btn {
+            width: 100%;
+            max-width: 400px;
+            height: 70px;
+            background-color: red;
+            color: white;
+            border: 3px solid #990000;
+            border-radius: 4px;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px 0;
+            transition: all 0.3s ease;
+        }
+
+        .main-download-btn:hover {
+            background-color: #CC0000;
+            transform: scale(1.02);
+        }
+
+        .download-info {
+            color: #AAAAAA;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+        .requirements-box {
+            background-color: #0a0a0a;
+            border-radius: 10px;
+            padding: 25px;
+            border: 2px solid #FF6666;
+            margin-bottom: 30px;
+        }
+
+        .requirements-title {
+            color: #FF6666;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .step-box {
+            background-color: #1a1a1a;
+            border-radius: 10px;
+            padding: 30px;
+            border: 2px solid red;
+            margin-bottom: 30px;
+        }
+
+        .step-item {
+            margin-bottom: 25px;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background-color: red;
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .step-title {
+            color: red;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .step-content {
+            color: white;
+            font-size: 15px;
+            line-height: 22px;
+            margin-left: 55px;
+        }
+
+        .step-subitem {
+            color: #CCCCCC;
+            font-size: 14px;
+            margin-left: 15px;
+        }
+
+        .feature-card {
+            width: 350px;
+            min-height: 200px;
+            background-color: #0a0a0a;
+        }
+
+        .feature-title {
+            color: red;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .compatibility-card {
+            width: 180px;
+            height: 80px;
+            background-color: #330000;
+            border-radius: 5px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 10px;
+        }
+
+        .compatibility-title {
+            color: #FF6666;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .compatibility-btn {
+            width: 120px;
+            height: 25px;
+            background-color: darkred;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .compatibility-btn:hover {
+            background-color: #8B0000;
+        }
+
+        .warning-card {
+            background-color: #330000;
+            border-radius: 10px;
+            padding: 25px;
+            border: 2px solid red;
+        }
+
+        .warning-title {
+            color: #FFCC00;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .warning-item {
+            display: flex;
+            margin-bottom: 10px;
+        }
+
+        .warning-dot {
+            color: #FFCC00;
+            font-weight: bold;
+            width: 30px;
+        }
+
+        .terms-btn {
+            width: 200px;
+            height: 35px;
+            background-color: #FFCC00;
+            color: black;
+            border: none;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .terms-btn:hover {
+            background-color: #E6B800;
+            transform: scale(1.05);
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background-color: black;
+            border: 2px solid red;
+            border-radius: 10px;
+            padding: 20px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-title {
+            color: red;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .modal-message {
+            color: white;
+            font-size: 14px;
+            line-height: 1.5;
+            text-align: center;
+            margin-bottom: 30px;
+            white-space: pre-line;
+        }
+
+        .modal-close-btn {
+            background-color: red;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 10px 30px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close-btn:hover {
+            background-color: #CC0000;
+            transform: scale(1.05);
+        }
+
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 1fr;
+            }
+            
+            .sidebar {
+                border-right: none;
+                border-bottom: 2px solid #FF0000;
+                max-height: 300px;
+            }
+            
+            .menu-items {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .menu-btn {
+                flex: 1;
+                min-width: 150px;
+            }
+            
+            .welcome-title {
+                font-size: 24px;
+            }
+            
+            .stats-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .stat-box {
+                width: 200px;
+            }
+            
+            .card {
+                width: 100%;
+                max-width: 350px;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px 10px;
+                gap: 15px;
+            }
+            
+            .back-button {
+                position: static;
+                order: -1;
+            }
+            
+            .executor-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .executor-logo {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+            
+            .main-download-btn {
+                width: 100%;
+                max-width: 400px;
+            }
+            
+            .social-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .social-box {
+                margin: 10px 0;
+            }
+            
+            .social-button {
+                margin: 10px 0;
+                width: 100%;
+                max-width: 180px;
+            }
+            
+            .card-container {
+                gap: 20px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .action-btn {
+                width: 100%;
+                max-width: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- CABEÇALHO -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="red" d="M12,0C5.37,0,0,5.37,0,12c0,5.31,3.435,9.795,8.205,11.385c0.6,0.105,0.825-0.255,0.825-0.57c0-0.285-0.015-1.23-0.015-2.235c-3.015,0.555-3.795-1.425-3.795-1.425c-0.54-1.38-1.32-1.74-1.32-1.74c-1.08-0.735,0.084-0.72,0.084-0.72c1.2,0.084,1.83,1.23,1.83,1.23c1.065,1.815,2.79,1.29,3.48,0.99c0.105-0.78,0.42-1.305,0.765-1.605c-2.67-0.3-5.46-1.335-5.46-5.925c0-1.305,0.465-2.385,1.23-3.225c-0.12-0.3-0.54-1.53,0.12-3.18c0,0,1.005-0.315,3.3,1.23c0.96-0.27,1.98-0.405,3-0.405s2.04,0.135,3,0.405c2.295-1.56,3.3-1.23,3.3-1.23c0.66,1.65,0.24,2.88,0.12,3.18c0.765,0.84,1.23,1.92,1.23,3.225c0,4.605-2.805,5.625-5.475,5.925c0.435,0.375,0.81,1.095,0.81,2.22c0,1.605-0.015,2.895-0.015,3.3c0,0.315,0.225,0.69,0.825,0.57C20.565,21.795,24,17.31,24,12C24,5.37,18.63,0,12,0z"/>
+                        </svg>
+                    </div>
+                    <h1 class="logo-text">Vortex Scripts</h1>
+                </div>
+                
+                <div class="language-selector">
+                    <select id="languageSelect">
+                        <option value="pt" selected>Português (BR)</option>
+                        <option value="en">English (US)</option>
+                        <option value="es">Español (ES)</option>
+                        <option value="fr">Français (FR)</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <div class="main-content">
+            <!-- MENU LATERAL -->
+            <aside class="sidebar">
+                <div class="sidebar-content">
+                    <h2 class="menu-title">MENU</h2>
+                    
+                    <div class="menu-items">
+                        <button class="menu-btn" onclick="showPage('page1')">
+                            <span>Home</span>
+                        </button>
+                        
+                        <button class="menu-btn" onclick="showPage('page2')">
+                            <span>Executors</span>
+                        </button>
+                        
+                        <button class="menu-btn" onclick="showPage('page3')">
+                            <span>API'S</span>
+                        </button>
+                        
+                        <button class="menu-btn" onclick="showPage('page4')">
+                            <span>Scripts</span>
+                        </button>
+                        
+                        <button class="menu-btn" onclick="showPage('page5')">
+                            <span>Information</span>
+                        </button>
+                        
+                        <button class="menu-btn" onclick="showPage('page6')">
+                            <span>Credits</span>
+                        </button>
+                        
+                        <button class="menu-btn" onclick="showPage('page7')">
+                            <span>Download</span>
+                        </button>
+                    </div>
+                    
+                    <div class="system-status">
+                        <h3>Status do Sistema</h3>
+                        <div class="status-item">
+                            <div class="status-indicator active"></div>
+                            <span>Servidor Online</span>
+                        </div>
+                        <div class="status-item">
+                            <div class="status-indicator active"></div>
+                            <span>API Ativa</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+            
+            <!-- ÁREA DE CONTEÚDO (TODAS AS PÁGINAS) -->
+            <main class="content-area">
+                <!-- PÁGINA 1 - HOME -->
+                <div id="page1" class="page page-home">
+                    <h2 class="welcome-title">BEM-VINDO AO VORTEX SCRIPTS</h2>
+                    
+                    <p class="welcome-description">
+                        Selecione uma opção no menu à esquerda para acessar scripts, executores, 
+                        APIs ou outras informações do sistema. Todos os recursos estão otimizados 
+                        para desempenho máximo.
+                    </p>
+                    
+                    <div class="stats-container">
+                        <div class="stat-box">
+                            <div class="stat-title">SCRIPTS</div>
+                            <div class="stat-value">8</div>
+                        </div>
+                        
+                        <div class="stat-box">
+                            <div class="stat-title">EXECUTORES</div>
+                            <div class="stat-value">9</div>
+                        </div>
+                        
+                        <div class="stat-box">
+                            <div class="stat-title">APIs</div>
+                            <div class="stat-value">3</div>
+                        </div>
+                        
+                        <div class="stat-box">
+                            <div class="stat-title">Status</div>
+                            <div class="stat-value">Bom</div>
+                        </div>
+                    </div>
+                    
+                    <button class="download-btn" onclick="showPage('page7')">
+                        <span>📥 DOWNLOAD EXECUTOR</span>
+                    </button>
+                </div>
+
+                <!-- PÁGINA 2 - EXECUTORS -->
+                <div id="page2" class="page">
+                    <div class="page-header">
+                        <button class="back-button" onclick="showPage('page1')">
+                            <span>← VOLTAR PARA HOME</span>
+                        </button>
+                        <h2 class="page-title">EXECUTORES - VORTEX SCRIPTS</h2>
+                    </div>
+                    
+                    <h2 class="grid-title">🎮 All Executors</h2>
+                    
+                    <div class="card-container">
+                        <!-- Fluxus -->
+                        <div class="card executor-card">
+                            <h3 class="card-title">FLUXUS</h3>
+                            <p class="card-description">Executor grátis e leve</p>
+                            <div class="executor-rating">⭐ ⭐ ⭐ ⭐ ☆</div>
+                            <button class="card-button" onclick="openExecutorSite('Fluxus', 'https://fluxusz.com/')">
+                                🌐 GO TO SITE
+                            </button>
+                        </div>
+                        
+                        <!-- Krnl -->
+                        <div class="card executor-card">
+                            <h3 class="card-title">KRNL</h3>
+                            <p class="card-description">Executor popular</p>
+                            <div class="executor-rating">⭐ ⭐ ⭐ ⭐ ⭐</div>
+                            <button class="card-button" onclick="openExecutorSite('Krnl', 'https://krnl.ca')">
+                                🌐 GO TO SITE
+                            </button>
+                        </div>
+                        
+                        <!-- Delta -->
+                        <div class="card executor-card">
+                            <h3 class="card-title">DELTA</h3>
+                            <p class="card-description">Executor estável</p>
+                            <div class="executor-rating">⭐ ⭐ ⭐ ⭐ ☆</div>
+                            <button class="card-button" onclick="openExecutorSite('Delta', 'https://deltaexploits.gg/delta-executor-android')">
+                                🌐 GO TO SITE
+                            </button>
+                        </div>
+                        
+                        <!-- Xeno -->
+                        <div class="card executor-card">
+                            <h3 class="card-title">XENO</h3>
+                            <p class="card-description">Executor rápido</p>
+                            <div class="executor-rating">⭐ ⭐ ⭐ ⭐ ☆</div>
+                            <button class="card-button" onclick="openExecutorSite('Xeno', 'https://xeno.onl')">
+                                🌐 GO TO SITE
+                            </button>
+                        </div>
+                        
+                        <!-- VEGA X -->
+                        <div class="card executor-card">
+                            <h3 class="card-title">VEGA X</h3>
+                            <p class="card-description">Executor premium</p>
+                            <div class="executor-rating">⭐ ⭐ ⭐ ⭐ ⭐</div>
+                            <button class="card-button" onclick="openExecutorSite('VEGA X', 'https://www.vegax.gg')">
+                                🌐 GO TO SITE
+                            </button>
+                        </div>
+                        
+                        <!-- Codex -->
+                        <div class="card executor-card">
+                            <h3 class="card-title">CODEX</h3>
+                            <p class="card-description">Executor novo</p>
+                            <div class="executor-rating">⭐ ⭐ ⭐ ☆ ☆</div>
+                            <button class="card-button" onclick="openExecutorSite('Codex', 'https://codex.lol')">
+                                🌐 GO TO SITE
+                            </button>
+                        </div>
+                        
+                        <!-- Arceus X NEO -->
+                        <div class="card executor-card">
+                            <h3 class="card-title">ARCEUS X NEO</h3>
+                            <p class="card-description">Executor mobile</p>
+                            <div class="executor-rating">⭐ ⭐ ⭐ ⭐ ☆</div>
+                            <button class="card-button" onclick="openExecutorSite('Arceus X NEO', 'https://arceusxneo.com/')">
+                                🌐 GO TO SITE
+                            </button>
+                        </div>
+                        
+                        <!-- Trigon -->
+                        <div class="card executor-card">
+                            <h3 class="card-title">TRIGON</h3>
+                            <p class="card-description">Executor evoluído</p>
+                            <div class="executor-rating">⭐ ⭐ ⭐ ⭐ ⭐</div>
+                            <button class="card-button" onclick="openExecutorSite('Trigon', 'https://trigonevo.com/download')">
+                                🌐 GO TO SITE
+                            </button>
+                        </div>
+                        
+                        <!-- Cryptic -->
+                        <div class="card executor-card">
+                            <h3 class="card-title">CRYPTIC</h3>
+                            <p class="card-description">Executor seguro</p>
+                            <div class="executor-rating">⭐ ⭐ ⭐ ⭐ ☆</div>
+                            <button class="card-button" onclick="openExecutorSite('Cryptic', 'https://crypticexecutor.com')">
+                                🌐 GO TO SITE
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="instructions-box">
+                        📌 Selecione um executor acima. Cada executor tem seu próprio site oficial para download.
+                    </div>
+                </div>
+
+                <!-- PÁGINA 3 - APIs -->
+                <div id="page3" class="page">
+                    <div class="page-header">
+                        <button class="back-button" onclick="showPage('page1')">
+                            <span>← VOLTAR PARA HOME</span>
+                        </button>
+                        <h2 class="page-title">APIs - VORTEX SCRIPTS</h2>
+                    </div>
+                    
+                    <h2 class="grid-title">🔧 APIS DISPONÍVEIS</h2>
+                    
+                    <p style="color: #CCCCCC; font-size: 16px; text-align: center; margin-bottom: 30px;">
+                        APIs para integrar com seus scripts e executores:
+                    </p>
+                    
+                    <div class="card-container">
+                        <!-- DayAPI -->
+                        <div class="card api-card">
+                            <h3 class="card-title">DayAPI</h3>
+                            <p class="card-description">API versátil para scripts diversos</p>
+                            <div class="api-status offline">✅ Status: Off</div>
+                            <div class="api-usage free">🔧 Uso: Gratuito</div>
+                            <div class="api-rating">⭐ ⭐ ⭐ ⭐ ☆</div>
+                            <button class="card-button" onclick="showApiMessage('DayAPI', 'DayAPI está temporariamente indisponível.\n\nStatus: OFFLINE ❌\n\nEsta API está temporariamente indisponível.\nTente novamente mais tarde.')">
+                                🔗 COPIAR URL
+                            </button>
+                        </div>
+                        
+                        <!-- XenoAPI -->
+                        <div class="card api-card">
+                            <h3 class="card-title">XenoAPI</h3>
+                            <p class="card-description">API otimizada para performance</p>
+                            <div class="api-status online">✅ Status: Online</div>
+                            <div class="api-usage premium">🔧 Uso: Premium</div>
+                            <div class="api-rating">⭐ ⭐ ⭐ ⭐ ⭐</div>
+                            <button class="card-button" onclick="showApiMessage('XenoAPI', 'URL copiada para a área de transferência! 📋\n\nURL: https://www.mediafire.com/file/5gi64yo2atq60nc/DuckeApiXeno.zip/file\n\nComo usar:\n1. Baixe o arquivo ZIP\n2. Extraia na pasta do seu executor\n3. Importe a API no seu script')">
+                                🔗 COPIAR URL
+                            </button>
+                        </div>
+                        
+                        <!-- WeAreDevsAPI -->
+                        <div class="card api-card">
+                            <h3 class="card-title">WeAreDevsAPI</h3>
+                            <p class="card-description">API completa com múltiplas funções</p>
+                            <div class="api-status online">✅ Status: Online</div>
+                            <div class="api-usage free">🔧 Uso: Gratuito</div>
+                            <div class="api-rating">⭐ ⭐ ⭐ ⭐ ☆</div>
+                            <button class="card-button" onclick="showApiMessage('WeAreDevsAPI', 'URL copiada para a área de transferência! 📋\n\nURL: https://wearedevs.net\n\nComo usar:\n1. Acesse o site WeAreDevs\n2. Encontre a documentação da API\n3. Siga os exemplos de implementação')">
+                                🔗 COPIAR URL
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Instruções de uso -->
+                    <div class="api-info-box">
+                        <h3 class="api-info-title">📘 COMO USAR AS APIs:</h3>
+                        <div class="api-instructions">
+                            <div class="api-instruction-item">1. Selecione uma API acima</div>
+                            <div class="api-instruction-item">2. Clique em COPIAR URL</div>
+                            <div class="api-instruction-item">3. Integre no seu script usando HTTP requests</div>
+                            <div class="api-instruction-item">4. Teste as funções disponíveis</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Endpoints de exemplo -->
+                    <div class="api-info-box">
+                        <h3 class="api-info-title">🔗 APIs:</h3>
+                        <div class="api-urls">
+                            <div class="api-url not-working">DayAPI: Not Working</div>
+                            <div class="api-url working">XenoAPI: https://www.mediafire.com/file/5gi64yo2atq60nc/DuckeApiXeno.zip/file</div>
+                            <div class="api-url working">WeAreDevsAPI: https://wearedevs.net</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PÁGINA 4 - SCRIPTS -->
+                <div id="page4" class="page">
+                    <div class="page-header">
+                        <button class="back-button" onclick="showPage('page1')">
+                            <span>← VOLTAR PARA HOME</span>
+                        </button>
+                        <button class="script-hub-btn" onclick="openScriptHub()">
+                            📁 SCRIPTHUB
+                        </button>
+                        <h2 class="page-title">SCRIPTS - VORTEX SCRIPTS</h2>
+                    </div>
+                    
+                    <h2 class="grid-title">📜 SCRIPTS PARA ROBLOX</h2>
+                    
+                    <p style="color: #CCCCCC; font-size: 16px; text-align: center; margin-bottom: 30px;">
+                        Colete o código e execute em seu executor favorito:
+                    </p>
+                    
+                    <div class="card-container">
+                        <!-- Dex -->
+                        <div class="card script-card">
+                            <h3 class="card-title">Dex Explorer</h3>
+                            <p class="card-description">Explorador de objetos do jogo</p>
+                            <div class="script-usage">🎯 Uso: Debug/Exploração</div>
+                            <div class="script-compatible">⚡ Compatível: Todos executores</div>
+                            <div class="api-rating">⭐ ⭐ ⭐ ⭐ ⭐</div>
+                            <button class="card-button" onclick="copyScript('Dex Explorer', 'loadstring(game:HttpGet(\"https://raw.githubusercontent.com/Babyhamsta/RBLX_Scripts/main/Universal/BypassedDarkDexV3.lua\", true))()')">
+                                COPIAR SCRIPT
+                            </button>
+                        </div>
+                        
+                        <!-- Infinite Yield -->
+                        <div class="card script-card">
+                            <h3 class="card-title">Infinite Yield</h3>
+                            <p class="card-description">Admin commands completo</p>
+                            <div class="script-usage">🎯 Uso: Admin/Moderação</div>
+                            <div class="script-compatible">⚡ Compatível: Krnl, Fluxus, Synapse</div>
+                            <div class="api-rating">⭐ ⭐ ⭐ ⭐ ⭐</div>
+                            <button class="card-button" onclick="copyScript('Infinite Yield', '--[[\n\tWARNING: Heads up! This script has not been verified by ScriptBlox. Use at your own risk!\n]]\nloadstring(game:HttpGet(\"https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source\"))()')">
+                                COPIAR SCRIPT
+                            </button>
+                        </div>
+                        
+                        <!-- SimpleSpy -->
+                        <div class="card script-card">
+                            <h3 class="card-title">SimpleSpy</h3>
+                            <p class="card-description">Spy para funções remotas</p>
+                            <div class="script-usage">🎯 Uso: Exploração/Spy</div>
+                            <div class="script-compatible">⚡ Compatível: Synapse, ScriptWare</div>
+                            <div class="api-rating">⭐ ⭐ ⭐ ⭐ ☆</div>
+                            <button class="card-button" onclick="copyScript('SimpleSpy', '--[[\n\tWARNING: Heads up! This script has not been verified by ScriptBlox. Use at your own risk!\n]]\nloadstring(game:HttpGet(\"https://raw.githubusercontent.com/MaxonActivegaming666/super-duper-happiness/refs/heads/main/Respy/Main.lua\"))()')">
+                                COPIAR SCRIPT
+                            </button>
+                        </div>
+                        
+                        <!-- Vortex Hub -->
+                        <div class="card script-card">
+                            <h3 class="card-title">Vortex Hub</h3>
+                            <p class="card-description">Hub oficial do Vortex Scripts</p>
+                            <div class="script-usage">🎯 Uso: Multi-funções</div>
+                            <div class="script-compatible">⚡ Compatível: Todos executores</div>
+                            <div class="api-rating">⭐ ⭐ ⭐ ⭐ ⭐</div>
+                            <button class="card-button" onclick="copyScript('Vortex Hub', '-- Vortex Hub Script\n-- Use nosso executor oficial para melhor experiência')">
+                                COPIAR SCRIPT
+                            </button>
+                        </div>
+                        
+                        <!-- Delta Keyboard -->
+                        <div class="card script-card">
+                            <h3 class="card-title">Delta Keyboard</h3>
+                            <p class="card-description">Script de teclado virtual</p>
+                            <div class="script-usage">🎯 Uso: Interface/UI</div>
+                            <div class="script-compatible">⚡ Compatível: Krnl, Fluxus</div>
+                            <div class="api-rating">⭐ ⭐ ⭐ ⭐ ☆</div>
+                            <button class="card-button" onclick="copyScript('Delta Keyboard', '--[[\n\tWARNING: Heads up! This script has not been verified by ScriptBlox. Use at your own risk!\n]]\nloadstring(game:HttpGet(\"https://raw.githubusercontent.com/kaioxkx/Teclado-/refs/heads/main/README.md\"))()')">
+                                COPIAR SCRIPT
+                            </button>
+                        </div>
+                        
+                        <!-- Redz Hub -->
+                        <div class="card script-card">
+                            <h3 class="card-title">Redz Hub</h3>
+                            <p class="card-description">Hub para vários jogos</p>
+                            <div class="script-usage">🎯 Uso: Multi-jogos</div>
+                            <div class="script-compatible">⚡ Compatível: Synapse, Krnl</div>
+                            <div class="api-rating">⭐ ⭐ ⭐ ⭐ ☆</div>
+                            <button class="card-button" onclick="copyScript('Redz Hub', '--[[\n\tWARNING: Heads up! This script has not been verified by ScriptBlox. Use at your own risk!\n]]\nloadstring(game:HttpGet(\"https://api.luarmor.net/files/v3/loaders/20f318386e3fbf069ee3fa797cfc9f34.lua\"))()')">
+                                COPIAR SCRIPT
+                            </button>
+                        </div>
+                        
+                        <!-- LALOL HUB -->
+                        <div class="card script-card">
+                            <h3 class="card-title">LALOL HUB</h3>
+                            <p class="card-description">Hub focado em Loomian Legacy</p>
+                            <div class="script-usage">🎯 Uso: Loomian Legacy</div>
+                            <div class="script-compatible">⚡ Compatível: Todos executores</div>
+                            <div class="api-rating">⭐ ⭐ ⭐ ⭐ ☆</div>
+                            <button class="card-button" onclick="copyScript('LALOL HUB', '--[[\n\tWARNING: Heads up! This script has not been verified by ScriptBlox. Use at your own risk!\n]]\nloadstring(game:HttpGet(\"https://raw.githubusercontent.com/Its-LALOL/LALOL-Hub/main/Backdoor-Scanner/script\"))()')">
+                                COPIAR SCRIPT
+                            </button>
+                        </div>
+                        
+                        <!-- Backdoor -->
+                        <div class="card script-card">
+                            <h3 class="card-title">Fly (Ozone)</h3>
+                            <p class="card-description">Acesso backdoor em servidores</p>
+                            <div class="script-usage">🎯 Uso: Backdoor/Segurança</div>
+                            <div class="script-compatible">⚡ Compatível: Synapse X</div>
+                            <div class="api-rating">⭐ ⭐ ⭐ ⭐ ⭐</div>
+                            <button class="card-button" onclick="copyScript('Fly (Ozone)', '-- Backdoor script\n-- Use com cuidado e responsabilidade')">
+                                COPIAR SCRIPT
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="instructions-box">
+                        <h3 style="color: red; font-size: 20px; font-weight: bold; margin-bottom: 20px;">📋 COMO USAR OS SCRIPTS:</h3>
+                        <div class="api-instructions">
+                            <div class="api-instruction-item">1. Selecione um script acima</div>
+                            <div class="api-instruction-item">2. Clique em COPIAR SCRIPT</div>
+                            <div class="api-instruction-item">3. Abra seu executor favorito</div>
+                            <div class="api-instruction-item">4. Cole o script e execute</div>
+                        </div>
+                        
+                        <div class="warning-box">
+                            <span style="color: #FFCCCC;">⚠️ Certos Scripts Podem Não Estar Atualizados.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PÁGINA 5 - INFORMATION -->
+                <div id="page5" class="page">
+                    <div class="page-header">
+                        <button class="back-button" onclick="showPage('page1')">
+                            <span>← VOLTAR PARA HOME</span>
+                        </button>
+                        <h2 class="page-title">INFORMAÇÕES - VORTEX SCRIPTS</h2>
+                    </div>
+                    
+                    <h2 class="grid-title">📋 SOBRE O VORTEX SCRIPTS</h2>
+                    
+                    <div class="info-box">
+                        <div style="margin-bottom: 30px;">
+                            <h3 class="info-title">🎯 NOSSA MISSÃO</h3>
+                            <p class="info-text">
+                                O Vortex Scripts foi criado com o objetivo de fornecer uma plataforma centralizada e confiável para a comunidade de desenvolvimento de scripts para Roblox. Nosso foco é oferecer ferramentas de qualidade, tutoriais detalhados e suporte para todos os níveis de desenvolvedores.
+                            </p>
+                        </div>
+                        
+                        <div style="margin-bottom: 30px;">
+                            <h3 class="info-title">📜 NOSSA HISTÓRIA</h3>
+                            <p class="info-text">
+                                Fundado em 2026, o Vortex Scripts começou como um pequeno projeto entre amigos apaixonados por desenvolvimento. Com o crescimento da comunidade, expandimos para oferecer executores, APIs e uma vasta biblioteca de scripts. Hoje, somos uma das principais referências na comunidade brasileira de scripting.
+                            </p>
+                        </div>
+                        
+                        <div style="margin-bottom: 30px;">
+                            <h3 class="info-title">⭐ NOSSOS VALORES</h3>
+                            <div>
+                                <div class="value-item">
+                                    <div class="value-dot"></div>
+                                    <span>Transparência total em todas as operações</span>
+                                </div>
+                                <div class="value-item">
+                                    <div class="value-dot"></div>
+                                    <span>Qualidade acima de quantidade</span>
+                                </div>
+                                <div class="value-item">
+                                    <div class="value-dot"></div>
+                                    <span>Suporte à comunidade brasileira</span>
+                                </div>
+                                <div class="value-item">
+                                    <div class="value-dot"></div>
+                                    <span>Inovação constante</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 30px;">
+                            <h3 class="info-title">📊 ESTATÍSTICAS ATUAIS</h3>
+                            <div class="card-container">
+                                <div class="stat-box" style="width: 180px; height: 120px; background-color: #330000;">
+                                    <div class="stat-title">SCRIPTS</div>
+                                    <div class="stat-value">8</div>
+                                    <div style="color: #CCCCCC; font-size: 12px; margin-top: 5px;">Disponíveis</div>
+                                </div>
+                                
+                                <div class="stat-box" style="width: 180px; height: 120px; background-color: #330000;">
+                                    <div class="stat-title">EXECUTORES</div>
+                                    <div class="stat-value">9</div>
+                                    <div style="color: #CCCCCC; font-size: 12px; margin-top: 5px;">Suportados</div>
+                                </div>
+                                
+                                <div class="stat-box" style="width: 180px; height: 120px; background-color: #330000;">
+                                    <div class="stat-title">Status</div>
+                                    <div class="stat-value">Bom</div>
+                                    <div style="color: #CCCCCC; font-size: 12px; margin-top: 5px;">Status do site</div>
+                                </div>
+                                
+                                <div class="stat-box" style="width: 180px; height: 120px; background-color: #330000;">
+                                    <div class="stat-title">ATUALIZAÇÕES</div>
+                                    <div class="stat-value">Semanal</div>
+                                    <div style="color: #CCCCCC; font-size: 12px; margin-top: 5px;">Sempre frescas</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 30px;">
+                            <h3 class="info-title">👥 NOSSA EQUIPE</h3>
+                            <p class="info-text">
+                                Nossa equipe é composta por desenvolvedores experientes, testadores dedicados e moderadores ativos. Todos trabalham voluntariamente para manter a qualidade do Vortex Scripts. Acreditamos no poder da comunidade e no trabalho colaborativo.
+                            </p>
+                        </div>
+                        
+                        <div>
+                            <h3 class="info-title">🚀 PLANOS FUTUROS</h3>
+                            <p class="info-text">
+                                Estamos trabalhando em novas funcionalidades como sistema de aprendizado, marketplace de scripts, aplicativo móvel e integração com mais APIs. Nosso objetivo é nos tornar a plataforma definitiva para desenvolvedores de scripts no Brasil e expandir para a comunidade internacional.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- REDES SOCIAIS -->
+                    <div class="info-box">
+                        <h2 class="grid-title" style="font-size: 24px; margin-bottom: 30px;">🌐 NOSSAS REDES SOCIAIS</h2>
+                        
+                        <div class="social-container">
+                            <div class="social-box" style="border-color: #5865F2;">
+                                <div class="social-title" style="color: #5865F2;">Discord</div>
+                                <div class="social-handle">@vortexscripts</div>
+                            </div>
+                            
+                            <div class="social-box" style="border-color: white;">
+                                <div class="social-title" style="color: white;">GitHub</div>
+                                <div class="social-handle">VortexScripts</div>
+                            </div>
+                        </div>
+                        
+                        <p style="color: #CCCCCC; font-size: 14px; text-align: center; margin: 30px 0 20px;">
+                            Junte-se à nossa comunidade para novidades, suporte e muito mais!
+                        </p>
+                        
+                        <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 20px;">
+                            <button class="social-button" onclick="openSocial('discord')" style="background-color: #5865F2;">
+                                ENTRAR NO DISCORD
+                            </button>
+                            
+                            <button class="social-button" onclick="openSocial('github')" style="background-color: #333333;">
+                                VISITAR GITHUB
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- RODAPÉ -->
+                    <div style="background-color: #0a0a0a; border-radius: 10px; padding: 20px; border: 1px solid red; margin-top: 30px;">
+                        <p style="color: #999999; font-size: 12px; text-align: center;">
+                            © 2026 Vortex Scripts - Todos os direitos reservados. Este site é apenas para fins educacionais e de aprendizado.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- PÁGINA 6 - CREDITS -->
+                <div id="page6" class="page">
+                    <div class="page-header">
+                        <button class="back-button" onclick="showPage('page1')">
+                            <span>← VOLTAR PARA HOME</span>
+                        </button>
+                        <h2 class="page-title">CRÉDITOS - VORTEX SCRIPTS</h2>
+                    </div>
+                    
+                    <h2 class="grid-title">🙏 CRÉDITOS E AGRADECIMENTOS</h2>
+                    
+                    <div class="instructions-box" style="margin-bottom: 30px;">
+                        O Vortex Scripts é possível graças ao trabalho e contribuição de muitas pessoas e projetos. Esta página reconhece todos aqueles que ajudaram a tornar esta plataforma realidade.
+                    </div>
+                    
+                    <h2 style="color: red; font-size: 26px; font-weight: bold; margin: 0 0 20px 0; font-family: 'Orbitron', sans-serif;">👑 EQUIPE PRINCIPAL</h2>
+                    
+                    <div class="card-container">
+                        <!-- VenomX -->
+                        <div class="card team-card">
+                            <h3 class="card-title">VenomX</h3>
+                            <div class="team-role">Desenvolvedor Chefe</div>
+                            <p class="card-description" style="min-height: 60px;">
+                                Responsável pela arquitetura do sistema, backend e API principal. Mais de 5 anos de experiência em desenvolvimento.
+                            </p>
+                            <div class="team-contribution">Contribuições: 78%</div>
+                            <button class="card-button" onclick="showContactInfo('VenomX', 'venomx@vortexscripts.com', 'Desenvolvedor Chefe', 'Backend & APIs')">
+                                📧 CONTATAR
+                            </button>
+                        </div>
+                        
+                        <!-- PixelQueen -->
+                        <div class="card team-card">
+                            <h3 class="card-title">PixelQueen</h3>
+                            <div class="team-role">Designer UI/UX</div>
+                            <p class="card-description" style="min-height: 60px;">
+                                Criou toda a interface do site, logos e experiência do usuário. Especialista em design dark mode.
+                            </p>
+                            <div class="team-contribution">Contribuições: 65%</div>
+                            <button class="card-button" onclick="showContactInfo('PixelQueen', 'pixelqueen@vortexscripts.com', 'Designer UI/UX', 'Design & Interface')">
+                                📧 CONTATAR
+                            </button>
+                        </div>
+                        
+                        <!-- CyberWolf -->
+                        <div class="card team-card">
+                            <h3 class="card-title">CyberWolf</h3>
+                            <div class="team-role">Gerente de Projeto</div>
+                            <p class="card-description" style="min-height: 60px;">
+                                Coordena a equipe, planeja updates e gerencia a comunidade. Mantém tudo funcionando.
+                            </p>
+                            <div class="team-contribution">Contribuições: 45%</div>
+                            <button class="card-button" onclick="showContactInfo('CyberWolf', 'cyberwolf@vortexscripts.com', 'Gerente de Projeto', 'Gestão & Comunidade')">
+                                📧 CONTATAR
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <h2 style="color: red; font-size: 26px; font-weight: bold; margin: 40px 0 20px 0; font-family: 'Orbitron', sans-serif;">🤝 COLABORADORES</h2>
+                    
+                    <div class="card-container">
+                        <!-- ScriptTest -->
+                        <div class="card collaborator-card">
+                            <h3 class="collaborator-name">ScriptTest</h3>
+                            <div class="collaborator-role">Testador de Scripts</div>
+                            <p class="card-description">
+                                Testa todos os scripts antes do lançamento. Encontra bugs e sugere melhorias.
+                            </p>
+                            <button class="card-button" onclick="showModal('Trabalho de ScriptTest', 'Relatórios de teste disponíveis no Discord.\n\nCanal: #test-reports\nTotal de bugs encontrados: 247+')">
+                                👁️ VER TRABALHO
+                            </button>
+                        </div>
+                        
+                        <!-- DocMaster -->
+                        <div class="card collaborator-card">
+                            <h3 class="collaborator-name">DocMaster</h3>
+                            <div class="collaborator-role">Documentação</div>
+                            <p class="card-description">
+                                Escreve tutoriais e documentação. Traduz conteúdo para português.
+                            </p>
+                            <button class="card-button" onclick="showModal('Documentação do Projeto', 'Documentação completa disponível em:\n\n📚 Tutoriais: /docs/tutorials\n📖 Guias: /docs/guides\n🔧 API Reference: /docs/api')">
+                                📚 VER DOCS
+                            </button>
+                        </div>
+                        
+                        <!-- HelpBot -->
+                        <div class="card collaborator-card">
+                            <h3 class="collaborator-name">HelpBot</h3>
+                            <div class="collaborator-role">Suporte Técnico</div>
+                            <p class="card-description">
+                                Ajuda usuários no Discord. Resolve problemas e dúvidas.
+                            </p>
+                            <button class="card-button" onclick="showModal('Suporte Técnico', 'Suporte disponível em:\n\n💬 Discord: /support\n📧 Email: support@vortexscripts.com\n⏰ Horário: 24/7')">
+                                💬 SUPORTE
+                            </button>
+                        </div>
+                        
+                        <!-- ModGuard -->
+                        <div class="card collaborator-card">
+                            <h3 class="collaborator-name">ModGuard</h3>
+                            <div class="collaborator-role">Moderador</div>
+                            <p class="card-description">
+                                Mantém a comunidade segura e respeitosa. Aplica as regras.
+                            </p>
+                            <button class="card-button" onclick="showContactInfo('ModGuard', 'mod@vortexscripts.com', 'Moderador', 'Aplica as regras da comunidade')">
+                                🛡️ CONTATAR
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <h2 style="color: red; font-size: 26px; font-weight: bold; margin: 40px 0 20px 0; font-family: 'Orbitron', sans-serif;">🔗 AÇÕES RÁPIDAS</h2>
+                    
+                    <div class="action-buttons">
+                        <button class="action-btn" onclick="showModal('Licenças do Projeto', 'Licenças Open Source utilizadas:\n\n• MIT License: Newtonsoft.Json, AutoUpdater.NET\n• Apache 2.0: Material Design Icons\n• GPL v3: WPF Toolkit\n\nVer arquivo LICENSE.txt para detalhes.')">
+                            📄 VER LICENÇAS
+                        </button>
+                        
+                        <button class="action-btn" onclick="showModal('Enviar Feedback', 'Envie seu feedback para:\n\n📧 feedback@vortexscripts.com\n\nAgradecemos suas sugestões!')">
+                            📧 ENVIAR FEEDBACK
+                        </button>
+                        
+                        <button class="action-btn" onclick="showModal('Avaliar Projeto', 'Avalie nosso projeto no GitHub:\n\n⭐ GitHub: /VortexScripts\n💬 Deixe uma issue com sua avaliação\n\nObrigado pelo apoio!')">
+                            ⭐ AVALIAR PROJETO
+                        </button>
+                    </div>
+                    
+                    <div class="api-info-box" style="margin-top: 40px;">
+                        <h3 class="api-info-title">⭐ AGRADECIMENTOS ESPECIAIS</h3>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <h4 style="color: #FFCC00; font-size: 18px; font-weight: bold; margin-bottom: 10px;">
+                                Comunidade Brasileira de Scripting
+                            </h4>
+                            <p style="color: white; font-size: 14px; margin-bottom: 20px;">
+                                A todos os membros da comunidade que testam, reportam bugs, sugerem features e ajudam outros usuários. Vocês são o coração do Vortex Scripts.
+                            </p>
+                            <button class="card-button" style="background-color: #FFCC00; color: black;" onclick="showModal('Junte-se à Comunidade', 'Junte-se à nossa comunidade no Discord!\n\n🌐 discord.gg/vortexscripts\n\nMais de 12.5K membros ativos!')">
+                                🤝 JUNTE-SE À COMUNIDADE
+                            </button>
+                        </div>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <h4 style="color: #FFCC00; font-size: 18px; font-weight: bold; margin-bottom: 10px;">
+                                Desenvolvedores de Executores
+                            </h4>
+                            <p style="color: white; font-size: 14px; margin-bottom: 20px;">
+                                Aos desenvolvedores do Krnl, Fluxus, Synapse e outros executores que permitem que nossa plataforma exista e funcione.
+                            </p>
+                            <button class="card-button" style="background-color: #FFCC00; color: black;" onclick="showPage('page2')">
+                                ⚡ VER EXECUTORES
+                            </button>
+                        </div>
+                        
+                        <div>
+                            <h4 style="color: #FFCC00; font-size: 18px; font-weight: bold; margin-bottom: 10px;">
+                                Beta Testers
+                            </h4>
+                            <p style="color: white; font-size: 14px; margin-bottom: 20px;">
+                                Aos mais de 200 testers que ajudaram a refinar o Vortex Scripts desde as primeiras versões.
+                            </p>
+                            <button class="card-button" style="background-color: #FFCC00; color: black;" onclick="showModal('Beta Tester Program', 'Torne-se um Beta Tester!\n\n📋 Requisitos:\n• Conhecimento básico de scripting\n• Disponibilidade para reportar bugs\n• Acesso ao Discord\n\nAplicar em: /apply-beta')">
+                                🧪 TORNE-SE BETA TESTER
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="instructions-box" style="margin-top: 40px;">
+                        <h3 style="color: red; font-size: 20px; font-weight: bold; margin-bottom: 15px;">💝 UM OBRIGADO ESPECIAL</h3>
+                        <p style="margin-bottom: 15px;">
+                            Agradecemos a cada pessoa que contribuiu, mesmo que de forma pequena. Este projeto é da comunidade, para a comunidade.
+                        </p>
+                        <p style="color: #FF6666; font-size: 16px; font-weight: bold;">
+                            Obrigado por fazer parte da nossa jornada! ❤️
+                        </p>
+                    </div>
+                    
+                    <p style="color: #666666; font-size: 12px; text-align: center; margin-top: 30px;">
+                        © 2026 Vortex Scripts - Todos os créditos são devidamente dados. Contato: credits@vortexscripts.com
+                    </p>
+                </div>
+
+                <!-- PÁGINA 7 - DOWNLOAD -->
+                <div id="page7" class="page">
+                    <div class="page-header">
+                        <button class="back-button" onclick="showPage('page1')">
+                            <span>← VOLTAR PARA HOME</span>
+                        </button>
+                        <h2 class="page-title">DOWNLOAD - VORTEX EXECUTOR</h2>
+                    </div>
+                    
+                    <!-- CARD PRINCIPAL -->
+                    <div class="download-main-card">
+                        <div class="executor-header">
+                            <div class="executor-logo">⚡</div>
+                            <div>
+                                <div class="executor-name">VORTEX EXECUTOR</div>
+                                <div class="executor-version">v1.0.0 - Última versão</div>
+                            </div>
+                        </div>
+                        
+                        <div class="download-section">
+                            <div class="download-label">📥 DOWNLOAD DISPONÍVEL</div>
+                            <button class="main-download-btn" onclick="startDownload()">
+                                📥 Download
+                            </button>
+                            <div class="download-info">
+                                Tamanho: 45.8 MB | Versão: 1.0.0 | Windows 10/11
+                            </div>
+                        </div>
+                        
+                        <div class="requirements-box">
+                            <div class="requirements-title">⚙️ REQUISITOS DO SISTEMA</div>
+                            <div style="display: flex; flex-wrap: wrap; gap: 30px;">
+                                <div>
+                                    <div style="color: white; font-size: 14px;">• Windows 10 ou 11 (64-bit)</div>
+                                    <div style="color: white; font-size: 14px; margin-top: 10px;">• 4 GB de RAM mínimo</div>
+                                    <div style="color: white; font-size: 14px; margin-top: 10px;">• .NET Framework 8.0</div>
+                                </div>
+                                <div>
+                                    <div style="color: white; font-size: 14px;">• 200 MB de espaço livre</div>
+                                    <div style="color: white; font-size: 14px; margin-top: 10px;">• Conexão com internet</div>
+                                    <div style="color: white; font-size: 14px; margin-top: 10px;">• Execução como administrador</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h2 class="grid-title">🎮 COMO FUNCIONA O VORTEX EXECUTOR</h2>
+                    
+                    <div class="step-box">
+                        <!-- Passo 1 -->
+                        <div class="step-item">
+                            <div class="step-header">
+                                <div class="step-number">1</div>
+                                <div class="step-title">INSTALAÇÃO RÁPIDA</div>
+                            </div>
+                            <div class="step-content">
+                                Baixe o executável, execute o instalador e siga os passos simples. O Vortex Executor se instala automaticamente na pasta apropriada.
+                            </div>
+                        </div>
+                        
+                        <!-- Passo 2 -->
+                        <div class="step-item">
+                            <div class="step-header">
+                                <div class="step-number">2</div>
+                                <div class="step-title">CONFIGURAÇÃO INTELIGENTE</div>
+                            </div>
+                            <div class="step-content">
+                                Na primeira execução, o Vortex Executor detecta automaticamente as configurações do seu sistema e otimiza o desempenho para seu hardware.
+                            </div>
+                        </div>
+                        
+                        <!-- Passo 3 -->
+                        <div class="step-item">
+                            <div class="step-header">
+                                <div class="step-number">3</div>
+                                <div class="step-title">INTEGRAÇÃO COM XENO API</div>
+                            </div>
+                            <div class="step-content">
+                                O Vortex Executor utiliza a poderosa Xeno API para comunicação e execução de scripts. Esta integração garante:
+                                <div class="step-subitem">• Maior estabilidade na execução</div>
+                                <div class="step-subitem">• Suporte a scripts complexos</div>
+                                <div class="step-subitem">• Comunicação segura e criptografada</div>
+                                <div class="step-subitem">• Atualizações automáticas da API</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Passo 4 -->
+                        <div class="step-item">
+                            <div class="step-header">
+                                <div class="step-number">4</div>
+                                <div class="step-title">EXECUÇÃO DE SCRIPTS</div>
+                            </div>
+                            <div class="step-content">
+                                Copie qualquer script da nossa biblioteca, cole no Vortex Executor e clique em 'Execute'. O executor gerencia automaticamente a injeção e execução do script.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h2 class="grid-title">✨ RECURSOS EXCLUSIVOS</h2>
+                    
+                    <div class="card-container">
+                        <!-- Segurança -->
+                        <div class="card feature-card">
+                            <div class="feature-title">🔒 SEGURANÇA AVANÇADA</div>
+                            <p class="card-description">
+                                Proteção contra detecção, criptografia de dados e sandbox integrado para execução segura.
+                            </p>
+                            <button class="card-button" onclick="showFeatureInfo('security')">
+                                ℹ️ MAIS INFORMAÇÕES
+                            </button>
+                        </div>
+                        
+                        <!-- Performance -->
+                        <div class="card feature-card">
+                            <div class="feature-title">⚡ ALTA PERFORMANCE</div>
+                            <p class="card-description">
+                                Otimizado para usar menos CPU e RAM. Executa scripts mais rápido que a maioria dos concorrentes.
+                            </p>
+                            <button class="card-button" onclick="showFeatureInfo('performance')">
+                                ℹ️ MAIS INFORMAÇÕES
+                            </button>
+                        </div>
+                        
+                        <!-- Xeno API -->
+                        <div class="card feature-card">
+                            <div class="feature-title">🔌 INTEGRAÇÃO XENO API</div>
+                            <p class="card-description">
+                                Utiliza a Xeno API para comunicação estável e suporte a features avançadas de scripting.
+                            </p>
+                            <button class="card-button" onclick="showFeatureInfo('xeno')">
+                                ℹ️ MAIS INFORMAÇÕES
+                            </button>
+                        </div>
+                        
+                        <!-- Atualizações -->
+                        <div class="card feature-card">
+                            <div class="feature-title">🔄 ATUALIZAÇÕES AUTOMÁTICAS</div>
+                            <p class="card-description">
+                                Baixa e instala atualizações automaticamente. Sempre com as últimas features e correções.
+                            </p>
+                            <button class="card-button" onclick="showFeatureInfo('updates')">
+                                ℹ️ MAIS INFORMAÇÕES
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <h2 class="grid-title">🎯 COMPATIBILIDADE</h2>
+                    
+                    <div style="background-color: #1a1a1a; border-radius: 10px; padding: 30px; border: 2px solid red; margin-bottom: 30px;">
+                        <p style="color: white; font-size: 16px; margin-bottom: 15px;">
+                            O Vortex Executor é compatível com:
+                        </p>
+                        
+                        <div style="display: flex; flex-wrap: wrap; justify-content: center;">
+                            <div class="compatibility-card">
+                                <div class="compatibility-title">Roblox</div>
+                                <button class="compatibility-btn" onclick="showCompatibility('roblox')">
+                                    🔍 VER DETALHES
+                                </button>
+                            </div>
+                            
+                            <div class="compatibility-card">
+                                <div class="compatibility-title">Scripts Lua</div>
+                                <button class="compatibility-btn" onclick="showCompatibility('lua')">
+                                    🔍 VER DETALHES
+                                </button>
+                            </div>
+                            
+                            <div class="compatibility-card">
+                                <div class="compatibility-title">Synapse X</div>
+                                <button class="compatibility-btn" onclick="showCompatibility('synapse')">
+                                    🔍 VER DETALHES
+                                </button>
+                            </div>
+                            
+                            <div class="compatibility-card">
+                                <div class="compatibility-title">Krnl</div>
+                                <button class="compatibility-btn" onclick="showCompatibility('krnl')">
+                                    🔍 VER DETALHES
+                                </button>
+                            </div>
+                            
+                            <div class="compatibility-card">
+                                <div class="compatibility-title">Fluxus</div>
+                                <button class="compatibility-btn" onclick="showCompatibility('fluxus')">
+                                    🔍 VER DETALHES
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="warning-card">
+                        <div class="warning-title">⚠️ AVISOS IMPORTANTES</div>
+                        
+                        <div style="margin-left: 20px;">
+                            <div class="warning-item">
+                                <div class="warning-dot">•</div>
+                                <div style="color: white; font-size: 14px;">Execute sempre como administrador para funcionamento correto</div>
+                            </div>
+                            
+                            <div class="warning-item">
+                                <div class="warning-dot">•</div>
+                                <div style="color: white; font-size: 14px;">Desative o antivírus temporariamente durante a instalação</div>
+                            </div>
+                            
+                            <div class="warning-item">
+                                <div class="warning-dot">•</div>
+                                <div style="color: white; font-size: 14px;">A Xeno API requer conexão com internet para funcionar</div>
+                            </div>
+                            
+                            <div class="warning-item">
+                                <div class="warning-dot">•</div>
+                                <div style="color: white; font-size: 14px;">Use apenas em jogos sem AntiCheat Pesado demais.</div>
+                            </div>
+                        </div>
+                        
+                        <button class="terms-btn" onclick="showTerms()">
+                            📖 LER TERMOS COMPLETOS
+                        </button>
+                    </div>
+                    
+                    <p style="color: #666666; font-size: 12px; text-align: center; margin-top: 40px;">
+                        © 2026 Vortex Scripts - Vortex Executor v1.0.0 | Integrado com Xeno API
+                    </p>
+                </div>
+            </main>
+        </div>
+        
+        <!-- RODAPÉ -->
+        <footer class="footer">
+            <p>© 2026 Vortex Scripts - Todos os direitos reservados</p>
+        </footer>
+    </div>
+
+    <!-- MODAL -->
+    <div id="modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="modalTitle" class="modal-title"></h3>
+            <p id="modalMessage" class="modal-message"></p>
+            <button id="modalCloseBtn" class="modal-close-btn">FECHAR</button>
+        </div>
+    </div>
+
+    <script>
+        // ===== SISTEMA DE NAVEGAÇÃO ENTRE PÁGINAS =====
+        let currentPage = 'page1';
+        
+        function showPage(pageId) {
+            // Esconde a página atual
+            const currentPageElement = document.getElementById(currentPage);
+            if (currentPageElement) {
+                currentPageElement.style.display = 'none';
+            }
+            
+            // Mostra a nova página
+            const pageElement = document.getElementById(pageId);
+            if (pageElement) {
+                pageElement.style.display = 'block';
+            }
+            
+            // Atualiza o botão ativo no menu
+            updateActiveMenuButton(pageId);
+            
+            // Salva a página atual
+            currentPage = pageId;
+            
+            // Rolagem para o topo
+            window.scrollTo(0, 0);
+        }
+        
+        function updateActiveMenuButton(pageId) {
+            // Remove classe active de todos os botões
+            const buttons = document.querySelectorAll('.menu-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Adiciona classe active ao botão correspondente
+            const pageToButton = {
+                'page1': 0,
+                'page2': 1,
+                'page3': 2,
+                'page4': 3,
+                'page5': 4,
+                'page6': 5,
+                'page7': 6
+            };
+            
+            if (pageToButton[pageId] !== undefined && buttons[pageToButton[pageId]]) {
+                buttons[pageToButton[pageId]].classList.add('active');
+            }
+        }
+        
+        // ===== FUNÇÕES GERAIS =====
+        function showModal(title, message) {
+            const modal = document.getElementById('modal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalMessage = document.getElementById('modalMessage');
+            
+            modalTitle.textContent = title;
+            modalMessage.textContent = message;
+            modal.style.display = 'flex';
+        }
+        
+        function openExecutorSite(executorName, url) {
+            if (confirm(`Você será redirecionado para o site oficial do ${executorName}.\n\nURL: ${url}\n\nDeseja continuar?`)) {
+                window.open(url, '_blank');
+            }
+        }
+        
+        function showApiMessage(apiName, message) {
+            showModal(`🔧 ${apiName} - Vortex Scripts`, message);
+            
+            // Copia URL para área de transferência se houver
+            const urlMatch = message.match(/https?:\/\/[^\s]+/);
+            if (urlMatch) {
+                navigator.clipboard.writeText(urlMatch[0])
+                    .then(() => console.log('URL copiada:', urlMatch[0]))
+                    .catch(err => console.log('Erro ao copiar:', err));
+            }
+        }
+        
+        // ===== PÁGINA 4 - SCRIPTS =====
+        function openScriptHub() {
+            if (confirm('Você será redirecionado para o ScriptBlox.\n\nURL: https://scriptblox.com\n\nDeseja continuar?')) {
+                window.open('https://scriptblox.com', '_blank');
+            }
+        }
+        
+        function copyScript(scriptName, scriptCode) {
+            navigator.clipboard.writeText(scriptCode)
+                .then(() => {
+                    showModal('Script Copiado', `✅ Script '${scriptName}' copiado!\n\nAgora cole no seu executor e execute.`);
+                })
+                .catch(() => {
+                    showModal('Erro ao Copiar', `❌ Não foi possível copiar o script '${scriptName}'.\n\nCopie manualmente:\n${scriptCode}`);
+                });
+        }
+        
+        // ===== PÁGINA 5 - INFORMATION =====
+        function openSocial(type) {
+            const urls = {
+                'discord': 'https://discord.gg/vortexscripts',
+                'github': 'https://github.com/VortexScripts'
+            };
+            
+            const names = {
+                'discord': 'Discord do Vortex Scripts',
+                'github': 'GitHub do Vortex Scripts'
+            };
+            
+            if (confirm(`Você será redirecionado para o ${names[type]}.\n\nURL: ${urls[type]}\n\nDeseja continuar?`)) {
+                window.open(urls[type], '_blank');
+            }
+        }
+        
+        // ===== PÁGINA 6 - CREDITS =====
+        function showContactInfo(name, email, role, specialty) {
+            showModal(`Contatar ${name}`, `Contato: ${email}\n\nFunção: ${role}\nEspecialidade: ${specialty}`);
+        }
+        
+        // ===== PÁGINA 7 - DOWNLOAD =====
+        function startDownload() {
+            showModal('Download Vortex Executor', 
+                '📥 VORTEX EXECUTOR - DOWNLOAD\n\n' +
+                'Versão: 1.0.0\n' +
+                'Tamanho: 45.8 MB\n' +
+                'Integrado com: Xeno API\n\n' +
+                'Este executor utiliza a Xeno API para:\n' +
+                '• Comunicação estável\n' +
+                '• Execução de scripts complexos\n' +
+                '• Segurança avançada\n\n' +
+                'Download simulado iniciado!\n' +
+                '(Em um site real, o download começaria aqui)');
+        }
+        
+        function showFeatureInfo(feature) {
+            const messages = {
+                'security': '🔒 SEGURANÇA AVANÇADA\n\n' +
+                          '• Proteção contra detecção por Anti-Cheat\n' +
+                          '• Criptografia de dados em tempo real\n' +
+                          '• Sandbox integrado para execução segura\n' +
+                          '• Verificação de assinatura digital\n' +
+                          '• Isolamento de processos',
+                'performance': '⚡ ALTA PERFORMANCE\n\n' +
+                             '• Uso otimizado de CPU (menos de 2%)\n' +
+                             '• Consumo mínimo de RAM (aprox. 50MB)\n' +
+                             '• Injeção ultra-rápida (menos de 3s)\n' +
+                             '• Cache inteligente de scripts\n' +
+                             '• Multi-threading para execução paralela',
+                'xeno': '🔌 INTEGRAÇÃO XENO API\n\n' +
+                       '• Comunicação estável via WebSocket\n' +
+                       '• Suporte a scripts complexos em Lua 5.4\n' +
+                       '• Criptografia AES-256 para todas as comunicações\n' +
+                       '• Atualizações automáticas da API\n' +
+                       '• Suporte a WebHooks e callbacks\n' +
+                       '• Logs detalhados de execução',
+                'updates': '🔄 ATUALIZAÇÕES AUTOMÁTICAS\n\n' +
+                          '• Verificação automática de novas versões\n' +
+                          '• Download em segundo plano\n' +
+                          '• Instalação silenciosa\n' +
+                          '• Rollback automático em caso de erro\n' +
+                          '• Notificações de atualização\n' +
+                          '• Histórico de versões completo'
+            };
+            
+            showModal('Informações', messages[feature]);
+        }
+        
+        function showCompatibility(type) {
+            const messages = {
+                'roblox': '🎮 COMPATIBILIDADE COM ROBLOX\n\n' +
+                         '• Versões suportadas: Roblox Player (todas)\n' +
+                         '• Jogos com suporte: 99% da biblioteca\n' +
+                         '• Exceções: Jogos com Anti-Cheat forte\n' +
+                         '• Performance: Estável em todos os FPS\n' +
+                         '• Requisitos: Windows 10/11 64-bit',
+                'lua': '📜 COMPATIBILIDADE LUA\n\n' +
+                      '• Versão Lua: 5.4 completa\n' +
+                      '• Bibliotecas suportadas: Standard + Custom\n' +
+                      '• Syntax: Lua tradicional + Luau\n' +
+                      '• Debug: Console integrado\n' +
+                      '• Editor: Syntax highlighting',
+                'synapse': '⚡ COMPATIBILIDADE SYNAPSE X\n\n' +
+                          '• Scripts Synapse: 100% compatíveis\n' +
+                          '• Funções específicas: Suportadas\n' +
+                          '• APIs: Todas funcionais\n' +
+                          '• Performance: Igual ou superior\n' +
+                          '• Conversão: Automática quando necessário',
+                'krnl': '🔧 COMPATIBILIDADE KRNL\n\n' +
+                       '• Scripts Krnl: Totalmente compatíveis\n' +
+                       '• Key System: Suporte nativo\n' +
+                       '• APIs: Todas implementadas\n' +
+                       '• DLL Injection: Funcional\n' +
+                       '• UI: Similar interface',
+                'fluxus': '🌀 COMPATIBILIDADE FLUXUS\n\n' +
+                         '• Scripts Fluxus: 100% funcionais\n' +
+                         '• Execução: Mais rápida e estável\n' +
+                         '• Features: Todas disponíveis\n' +
+                         '• Interface: Mais intuitiva\n' +
+                         '• Suporte: Melhor documentação'
+            };
+            
+            showModal('Compatibilidade', messages[type]);
+        }
+        
+        function showTerms() {
+            showModal('Termos de Uso', 
+                '📖 TERMOS DE USO COMPLETOS\n\n' +
+                '1. USO EDUCACIONAL\n' +
+                '   Este software é apenas para fins educacionais\n\n' +
+                '2. RESPONSABILIDADE\n' +
+                '   O usuário é responsável por seu uso\n\n' +
+                '3. PROPRIEDADE\n' +
+                '   Não redistribua ou modifique sem permissão\n\n' +
+                '4. PRIVACIDADE\n' +
+                '   Não coletamos dados pessoais\n\n' +
+                '5. LIMITAÇÕES\n' +
+                '   Não use em jogos competitivos com Anti-Cheat');
+        }
+        
+        // ===== INICIALIZAÇÃO =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Define a página inicial
+            showPage('page1');
+            
+            // Seletor de idioma
+            const languageSelect = document.getElementById('languageSelect');
+            languageSelect.addEventListener('change', function() {
+                alert(`Idioma alterado para: ${this.options[this.selectedIndex].text}`);
+            });
+            
+            // Fechar modal
+            const modal = document.getElementById('modal');
+            const modalCloseBtn = document.getElementById('modalCloseBtn');
+            
+            modalCloseBtn.addEventListener('click', function() {
+                modal.style.display = 'none';
+            });
+            
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+            
+            // Efeitos de hover nos cards
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                    this.style.boxShadow = '0 10px 20px rgba(255, 0, 0, 0.2)';
+                    this.style.borderColor = '#FF3333';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = 'none';
+                    this.style.borderColor = 'red';
+                });
+            });
+            
+            // Efeitos de hover nos botões
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    if (this.classList.contains('active')) return;
+                    this.style.transform = 'scale(1.05)';
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    if (this.classList.contains('active')) return;
+                    this.style.transform = 'scale(1)';
+                });
+            });
+            
+            console.log('Vortex Scripts - Sistema inicializado com sucesso!');
+        });
+    </script>
+</body>
+</html>
